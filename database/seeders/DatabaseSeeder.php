@@ -11,6 +11,7 @@ use App\Models\XssLabComment;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * DatabaseSeeder - Master Seeder untuk Semua Lab
@@ -34,6 +35,12 @@ class DatabaseSeeder extends Seeder
         $this->command->info('========================================');
         $this->command->info('🌱 SEEDING DATABASE...');
         $this->command->info('========================================');
+
+        // Reset state so repeated db:seed runs do not fail on duplicate unique keys.
+        Schema::disableForeignKeyConstraints();
+        Ticket::truncate();
+        User::truncate();
+        Schema::enableForeignKeyConstraints();
 
         // ============================================
         // 1. AUTHORIZATION LAB USERS (Minggu 4 Hari 2)
